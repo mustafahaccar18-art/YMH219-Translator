@@ -91,7 +91,11 @@ public sealed class TranslationService : ITranslationService
                 throw new TranslationServiceException($"API Error ({payload.ResponseStatus}): {detail}");
             }
 
-            string translatedText = WebUtility.HtmlDecode(payload.ResponseData.TranslatedText ?? string.Empty).Trim();
+            string translatedText = ResolvePrimaryTranslation(
+                payload.ResponseData.TranslatedText,
+                payload.Matches,
+                trimmedText);
+
             if (string.IsNullOrWhiteSpace(translatedText))
             {
                 throw new TranslationServiceException("No translation could be found for the given text.");
@@ -129,6 +133,42 @@ public sealed class TranslationService : ITranslationService
                 "Failed to parse the response from the translation service.",
                 ex);
         }
+    }
+
+    private static string ResolvePrimaryTranslation(
+        string? rawTranslatedText,
+        List<MyMemoryMatch>? rawMatches,
+        string sourceText)
+    {
+        string primary = WebUtility.HtmlDecode(rawTranslatedText ?? string.Empty).Trim();
+        if (!string.IsNullOrWhiteSpace(primary))
+        {
+            return primary;
+        }
+
+        if (rawMatches is null || rawMatches.Count == 0)
+        {
+            return string.Empty;
+        }
+
+        string? fallbackSameAsSource = null;
+        foreach (MyMemoryMatch match in rawMatches)
+        {
+            string candidate = WebUtility.HtmlDecode(match.Translation ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(candidate))
+            {
+                continue;
+            }
+
+            if (!string.Equals(candidate, sourceText, StringComparison.OrdinalIgnoreCase))
+            {
+                return candidate;
+            }
+
+            fallbackSameAsSource ??= candidate;
+        }
+
+        return fallbackSameAsSource ?? string.Empty;
     }
 
     private static List<TranslationMatch> ExtractMatches(List<MyMemoryMatch>? rawMatches, string primaryTranslation)
