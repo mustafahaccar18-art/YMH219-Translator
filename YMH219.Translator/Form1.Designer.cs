@@ -1,4 +1,4 @@
-﻿#nullable enable
+#nullable enable
 
 namespace YMH219.Translator;
 
@@ -36,6 +36,7 @@ partial class Form1
         lblTitle = new Label
         {
             Text = "Multilingual Dictionary & Translator",
+            UseMnemonic = false,
             ForeColor = Color.White,
             Font = new Font("Segoe UI", 14F, FontStyle.Bold),
             AutoSize = true,
@@ -161,13 +162,20 @@ partial class Form1
             Margin = new Padding(0, 0, 7, 0)
         };
 
+        var pnlSourceHeader = new Panel
+        {
+            Dock = DockStyle.Top,
+            Height = 28
+        };
+
         lblSourceText = new Label
         {
             Text = "Source Text (Ctrl+Enter to translate)",
             ForeColor = Color.FromArgb(71, 85, 105),
             Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            Dock = DockStyle.Left,
             AutoSize = true,
-            Location = new Point(12, 10)
+            Padding = new Padding(0, 4, 0, 0)
         };
 
         lblCharCount = new Label
@@ -175,26 +183,27 @@ partial class Form1
             Text = "0 / 500",
             ForeColor = Color.FromArgb(100, 116, 139),
             Font = new Font("Segoe UI", 8.5F),
+            Dock = DockStyle.Right,
             AutoSize = true,
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(360, 11)
+            Padding = new Padding(0, 5, 0, 0)
         };
+
+        pnlSourceHeader.Controls.Add(lblCharCount);
+        pnlSourceHeader.Controls.Add(lblSourceText);
 
         txtSource = new TextBox
         {
             Multiline = true,
+            WordWrap = true,
             ScrollBars = ScrollBars.Vertical,
             BorderStyle = BorderStyle.FixedSingle,
             Font = new Font("Segoe UI", 11F),
-            Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
-            Location = new Point(12, 36),
-            Size = new Size(410, 210),
+            Dock = DockStyle.Fill,
             MaxLength = 500
         };
 
-        pnlSourceBox.Controls.Add(lblSourceText);
-        pnlSourceBox.Controls.Add(lblCharCount);
         pnlSourceBox.Controls.Add(txtSource);
+        pnlSourceBox.Controls.Add(pnlSourceHeader);
 
         // Target Box Panel
         pnlTargetBox = new Panel
@@ -205,21 +214,27 @@ partial class Form1
             Margin = new Padding(7, 0, 0, 0)
         };
 
+        var pnlTargetHeader = new Panel
+        {
+            Dock = DockStyle.Top,
+            Height = 28
+        };
+
         lblTargetText = new Label
         {
             Text = "Translation",
             ForeColor = Color.FromArgb(71, 85, 105),
             Font = new Font("Segoe UI", 9F, FontStyle.Bold),
+            Dock = DockStyle.Left,
             AutoSize = true,
-            Location = new Point(12, 10)
+            Padding = new Padding(0, 4, 0, 0)
         };
 
         btnSpeak = new Button
         {
             Text = "Speak",
-            Size = new Size(68, 24),
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(280, 7),
+            Width = 68,
+            Dock = DockStyle.Right,
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.FromArgb(241, 245, 249),
             ForeColor = Color.FromArgb(30, 41, 59),
@@ -228,12 +243,13 @@ partial class Form1
         };
         btnSpeak.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
 
+        var btnSpacer = new Panel { Dock = DockStyle.Right, Width = 6 };
+
         btnCopy = new Button
         {
             Text = "Copy",
-            Size = new Size(68, 24),
-            Anchor = AnchorStyles.Top | AnchorStyles.Right,
-            Location = new Point(354, 7),
+            Width = 68,
+            Dock = DockStyle.Right,
             FlatStyle = FlatStyle.Flat,
             BackColor = Color.FromArgb(241, 245, 249),
             ForeColor = Color.FromArgb(30, 41, 59),
@@ -242,23 +258,25 @@ partial class Form1
         };
         btnCopy.FlatAppearance.BorderColor = Color.FromArgb(203, 213, 225);
 
+        pnlTargetHeader.Controls.Add(lblTargetText);
+        pnlTargetHeader.Controls.Add(btnSpeak);
+        pnlTargetHeader.Controls.Add(btnSpacer);
+        pnlTargetHeader.Controls.Add(btnCopy);
+
         txtTarget = new TextBox
         {
             Multiline = true,
+            WordWrap = true,
             ReadOnly = true,
             BackColor = Color.FromArgb(248, 250, 252),
             ScrollBars = ScrollBars.Vertical,
             BorderStyle = BorderStyle.FixedSingle,
             Font = new Font("Segoe UI", 11F),
-            Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right,
-            Location = new Point(12, 36),
-            Size = new Size(410, 210)
+            Dock = DockStyle.Fill
         };
 
-        pnlTargetBox.Controls.Add(lblTargetText);
-        pnlTargetBox.Controls.Add(btnSpeak);
-        pnlTargetBox.Controls.Add(btnCopy);
         pnlTargetBox.Controls.Add(txtTarget);
+        pnlTargetBox.Controls.Add(pnlTargetHeader);
 
         tblTranslation.Controls.Add(pnlSourceBox, 0, 0);
         tblTranslation.Controls.Add(pnlTargetBox, 1, 0);
